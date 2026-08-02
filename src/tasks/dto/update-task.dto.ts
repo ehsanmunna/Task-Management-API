@@ -1,7 +1,11 @@
+import { ApiPropertyOptional, PartialType } from '@nestjs/swagger';
+import { IsEnum, IsOptional } from 'class-validator';
+import { CreateTaskDto } from './create-task.dto';
 import { TaskStatus } from '../task.model';
 
-export class UpdateTaskDto {
-  title?: string;
-  description?: string;
+export class UpdateTaskDto extends PartialType(CreateTaskDto) {
+  @ApiPropertyOptional({ enum: TaskStatus })
+  @IsOptional()
+  @IsEnum(TaskStatus)
   status?: TaskStatus;
 }
